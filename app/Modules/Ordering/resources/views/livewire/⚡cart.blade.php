@@ -116,6 +116,10 @@ new class extends Component
         </span>
     </div>
 
+    @if (session('checkout_error'))
+        <div class="m-4 rounded-lg bg-red-100 px-3 py-2 text-sm font-medium text-red-800 dark:bg-red-900/40 dark:text-red-300" role="alert" data-test="checkout-error">{{ session('checkout_error') }}</div>
+    @endif
+
     @error('cart')
         <div class="m-4 rounded-lg bg-red-100 px-3 py-2 text-sm font-medium text-red-800 dark:bg-red-900/40 dark:text-red-300" role="alert">{{ $message }}</div>
     @enderror
@@ -178,10 +182,18 @@ new class extends Component
     @endif
 
     <div class="p-4">
-        <button type="button" @disabled(! $this->cart?->isOrderable()) data-test="checkout-button"
-            class="flex min-h-12 w-full items-center justify-between bg-red-600 px-4 font-bold text-white disabled:cursor-not-allowed disabled:bg-zinc-300 disabled:text-zinc-600">
-            <span>Checkout</span>
-            <span>Rp{{ number_format($this->cart?->grandTotal() ?? 0, 0, ',', '.') }}</span>
-        </button>
+        @if ($this->cart?->isOrderable())
+            <a href="{{ route('customer.checkout', ['canteen' => $canteenSlug]) }}" wire:navigate data-test="checkout-button"
+                class="flex min-h-12 w-full items-center justify-between bg-red-600 px-4 font-bold text-white">
+                <span>Checkout</span>
+                <span>Rp{{ number_format($this->cart->grandTotal(), 0, ',', '.') }}</span>
+            </a>
+        @else
+            <button type="button" disabled data-test="checkout-button"
+                class="flex min-h-12 w-full cursor-not-allowed items-center justify-between bg-zinc-300 px-4 font-bold text-zinc-600">
+                <span>Checkout</span>
+                <span>Rp{{ number_format($this->cart?->grandTotal() ?? 0, 0, ',', '.') }}</span>
+            </button>
+        @endif
     </div>
 </div>

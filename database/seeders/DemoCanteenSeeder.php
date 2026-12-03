@@ -66,6 +66,7 @@ class DemoCanteenSeeder extends Seeder
                     'display_name' => $spec['display'],
                     'status' => 'active',
                     'deleted_at' => null,
+                    'pre_order_enabled' => true,
                 ]);
             $tenant->save();
             $tenants[$code] = $tenant;

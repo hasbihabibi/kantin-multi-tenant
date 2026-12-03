@@ -3,7 +3,7 @@
 namespace App\Modules\Ordering\Data;
 
 /**
- * @phpstan-type ModifierShape array{id: int, name: string, price_delta: int}
+ * @phpstan-type ModifierShape array{id: int, group_id: int, group_name: string, name: string, price_delta: int}
  */
 final readonly class CartLine
 {
@@ -20,6 +20,7 @@ final readonly class CartLine
         public int $quantity,
         public int $unitPrice,
         public int $priceAtAdd,
+        public int $prepMinutes,
         public array $modifiers,
         public int $modifierTotal,
         public int $lineTotal,

@@ -17,6 +17,7 @@ class TenantOrder extends Model
     {
         return [
             'scheduled_at' => 'datetime',
+            'release_at' => 'datetime',
             'commission_rate_snapshot' => 'decimal:4',
             'subtotal_amount' => 'integer',
             'tax_amount' => 'integer',
