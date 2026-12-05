@@ -35,4 +35,9 @@ final class CheckoutException extends RuntimeException
     {
         return new self('Konfigurasi komisi tenant belum tersedia.');
     }
+
+    public static function notCancellable(): self
+    {
+        return new self('Pesanan sudah dibayar atau dibatalkan sehingga tidak dapat dibatalkan.');
+    }
 }
