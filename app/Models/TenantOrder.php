@@ -24,6 +24,10 @@ class TenantOrder extends Model
             'service_fee_amount' => 'integer',
             'commission_amount' => 'integer',
             'net_amount' => 'integer',
+            'accepted_at' => 'datetime',
+            'ready_at' => 'datetime',
+            'completed_at' => 'datetime',
+            'cancelled_at' => 'datetime',
         ];
     }
 

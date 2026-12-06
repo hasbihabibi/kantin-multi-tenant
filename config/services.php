@@ -42,4 +42,8 @@ return [
         'fake_unavailable' => (bool) env('QRIS_FAKE_UNAVAILABLE', false),
         'webhook_secret' => env('QRIS_WEBHOOK_SECRET'),
     ],
+
+    'whatsapp' => [
+        'fake_unavailable' => (bool) env('WHATSAPP_FAKE_UNAVAILABLE', false),
+    ],
 ];
