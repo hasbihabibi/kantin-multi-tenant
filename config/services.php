@@ -40,5 +40,6 @@ return [
         'expiry_seconds' => (int) env('QRIS_EXPIRY_SECONDS', 900),
         'merchant_nmid' => env('QRIS_MERCHANT_NMID', 'ID1020008821'),
         'fake_unavailable' => (bool) env('QRIS_FAKE_UNAVAILABLE', false),
+        'webhook_secret' => env('QRIS_WEBHOOK_SECRET'),
     ],
 ];

@@ -27,6 +27,7 @@ final class PaymentService
     public function __construct(
         private PaymentGateway $gateway,
         private AuditLogger $audit,
+        private SettlePayment $settle,
     ) {}
 
     public function initiate(Order $order): Payment
@@ -190,6 +191,8 @@ final class PaymentService
             $this->audit->record('payment', $payment->id, 'paid_sandbox', null, [
                 'amount' => $payment->amount,
             ], null, null);
+
+            $this->settle->settle($payment);
         });
 
         return $payment;

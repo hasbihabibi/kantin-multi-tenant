@@ -2,7 +2,8 @@
     @php($rupiah = fn (int $n) => 'Rp '.number_format($n, 0, ',', '.'))
     <div class="mx-auto max-w-2xl space-y-6">
         <livewire:payments::order-payment :canteen-slug="request()->route('canteen')" />
-        <div class="rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800">
+
+        <div id="lacak" class="rounded-2xl border border-zinc-200 p-4 dark:border-zinc-800">
             <div class="flex items-center justify-between gap-3">
                 <div>
                     <p class="text-xs text-zinc-500">Nomor Pesanan</p>
@@ -11,7 +12,7 @@
                 <x-status-badge :status="$order->status === 'paid' ? 'active' : 'pending'">{{ str_replace('_', ' ', $order->status) }}</x-status-badge>
             </div>
             @if (($order->table_snapshot['label'] ?? null))
-                <p class="mt-2 text-sm text-zinc-500">Meja: {{ $order->table_snapshot['label'] }} ({{ $order->table_snapshot['code'] ?? '' }})</p>
+                <p class="mt-2 text-sm text-zinc-500">Meja: {{ $order->table_snapshot['label'] }} ({{$order->table_snapshot['code'] ?? '' }})</p>
             @endif
             <p class="mt-1 text-sm text-zinc-500" data-test="service-mode">Mode: {{ $order->service_mode === 'pickup' ? 'Pesan dulu / Pick-up' : 'Makan di tempat' }}@if ($order->customer_snapshot['name'] ?? null) · a.n. {{ $order->customer_snapshot['name'] }}@endif</p>
         </div>
@@ -30,7 +31,7 @@
                     @foreach ($tenantOrder->items as $item)
                         <li class="flex items-start justify-between gap-3 py-2">
                             <div class="min-w-0">
-                                <p class="truncate font-medium">{{ $item->quantity }}× {{ $item->name_snapshot }}</p>
+                                <p class="truncate font-medium">{{ $item->quantity }}× {{$item->name_snapshot }}</p>
                                 @foreach ($item->modifiers as $modifier)
                                     <p class="truncate text-xs text-zinc-500">+ {{ $modifier->option_name_snapshot }}</p>
                                 @endforeach
@@ -51,4 +52,5 @@
                 <div class="mt-2 flex justify-between border-t border-zinc-200 pt-2 text-base font-bold dark:border-zinc-800"><dt>Total</dt><dd>{{ $rupiah($order->grand_total_amount) }}</dd></div>
             </dl>
         </div>
+    </div>
 </x-layouts.customer>
