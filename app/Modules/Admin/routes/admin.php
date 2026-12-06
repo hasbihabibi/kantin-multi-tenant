@@ -5,6 +5,7 @@ use App\Modules\Admin\Http\Controllers\AdminTenantBankController;
 use App\Modules\Admin\Http\Controllers\AdminTenantCommissionController;
 use App\Modules\Admin\Http\Controllers\AdminTenantController;
 use App\Modules\Admin\Http\Controllers\AdminTenantRoleController;
+use App\Modules\Admin\Http\Controllers\SalesExportController;
 use App\Support\Routing\PortalRoutes;
 use Illuminate\Support\Facades\Route;
 
@@ -22,4 +23,5 @@ PortalRoutes::admin(function (): void {
     Route::post('/tables/{table}/rotate', [AdminDiningTableController::class, 'rotate'])->name('tables.rotate');
     Route::get('/tables/{table}/qr', [AdminDiningTableController::class, 'qr'])->name('tables.qr');
     Route::post('/tables/{table}/status', [AdminDiningTableController::class, 'status'])->name('tables.status');
+    Route::get('/reports/sales/export', SalesExportController::class)->name('reports.sales.export');
 });
